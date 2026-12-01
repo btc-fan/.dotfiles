@@ -1,0 +1,19 @@
+{
+ "run": "windows-lite_01-12-2026_15-26-21",
+ "root": "/Users/python-qa/work/dotfiles-windows-lite",
+ "tmp": "/private/var/folders/hd/_t6cbw8x1gs634wrdxhg5qlw0000gn/T/verify-ai-setup-3z_6qye7",
+ "fixtures": [
+  "empty"
+ ],
+ "guards": {
+  "/Users/python-qa/.claude/settings.json": "b83e3dcc8895749edb3793ec5a2d3c3aa66a3ef4",
+  "/Users/python-qa/.claude/plugins/installed_plugins.json": "968d18302f14c4f58282edd74a6a225c826b81ff",
+  "/Users/python-qa/.codex/config.toml": "b5e193d95083974f675d1754194c8a352c2537eb",
+  "/Users/python-qa/.codex/hooks.json": "7f198ac2a849ef3fde128dc8ff79e11a49e2c489",
+  "/Users/python-qa/.dotfiles-ai": "7cf6a1d33d9d10585d3871c7db157cb4571326a6ce7999e3a3bf7431a82749df4d688f4fbee0a3ee",
+  "/Users/python-qa/.claude/skills": "a2f028b02815994ac6abc799affced0b50090c4f",
+  "/Users/python-qa/.agents/skills": "b2e424993cdfc6237c9d8b8b7194d1fda5fe6ba5"
+ },
+ "drives": 2,
+ "agents": false
+}

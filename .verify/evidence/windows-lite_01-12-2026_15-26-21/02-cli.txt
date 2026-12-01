@@ -1,0 +1,9 @@
+/Users/python-qa/work/dotfiles-windows-lite/ai/bin/ai-render --out /tmp/x-should-not-matter --help
+cwd: /private/var/folders/hd/_t6cbw8x1gs634wrdxhg5qlw0000gn/T/verify-ai-setup-3z_6qye7/empty
+rc: 0
+--- transcript
+ai-render: wrote /tmp/x-should-not-matter/routing.json
+ai-render: wrote /tmp/x-should-not-matter/L0.md
+ai-render: wrote /tmp/x-should-not-matter/AGENTS.md
+
+--- git status --short after
