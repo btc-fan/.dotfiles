@@ -80,7 +80,8 @@ function Install-Rules {
     Invoke-Aiconf file-put (Join-Path $HOME '.config\ai\AGENTS.md') $rules
     Invoke-Aiconf line-add (Join-Path $ClaudeDir 'CLAUDE.md') '@~/.config/ai/AGENTS.md'
     # Codex reads no @import: the rules go in a managed block of ~/.codex/AGENTS.md.
-    $version = (& git -C $Repo rev-parse --short HEAD)
+    # block-upsert finds its block by a numeric version: the commit count, not a hash.
+    $version = (& git -C $Repo rev-list --count HEAD)
     Invoke-Aiconf block-upsert (Join-Path $CodexDir 'AGENTS.md') ai $version $rules
     Remove-Item -Recurse -Force $out
 }
