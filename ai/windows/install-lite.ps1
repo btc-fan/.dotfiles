@@ -16,6 +16,8 @@ Undo: python $HOME\.dotfiles-ai\ai\lib\aiconf.py undo, then remove the copied sk
 param([switch]$DryRun)
 
 $ErrorActionPreference = 'Stop'
+# Legacy native quoting on every PowerShell: an inner double quote goes to python only as \".
+$PSNativeCommandArgumentPassing = 'Legacy'
 $Repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $Aiconf = Join-Path $Repo 'ai\lib\aiconf.py'
 $PluginsDir = Join-Path $HOME '.local\share\ai\plugins'
@@ -126,7 +128,7 @@ function Install-Settings {
     Invoke-Aiconf file-put (Join-Path $ClaudeDir '.i-have-adhd-always') $empty
     Remove-Item $empty
 
-    Invoke-Aiconf json-set (Join-Path $HOME '.config\ponytail\config.json') defaultMode '"full"'
+    Invoke-Aiconf json-set (Join-Path $HOME '.config\ponytail\config.json') defaultMode '\"full\"'
     # One knowledge store: the repo. Claude auto memory is off.
     Invoke-Aiconf json-set (Join-Path $ClaudeDir 'settings.json') autoMemoryEnabled false
 }
