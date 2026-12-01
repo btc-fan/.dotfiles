@@ -90,6 +90,8 @@ function Install-Skills([string]$dest) {
     foreach ($src in $sources) {
         $name = Split-Path -Leaf $src
         $target = Join-Path $dest $name
+        $fresh = $DryRun -and $src.StartsWith($PluginsDir) -and -not (Test-Path $src)
+        if ($fresh) { Write-Host "[dry-run] copy $src -> $target (after the clone)"; continue }
         if (-not (Test-Path (Join-Path $src 'SKILL.md'))) { Write-Host "skip ${name}: no SKILL.md in $src"; continue }
         if ((Test-Path $target) -and -not (Test-Path (Join-Path $target '.ai-lite'))) {
             Write-Host "skip ${target}: a folder that is not ours"; continue
@@ -120,7 +122,7 @@ function Install-Plugins {
 function Install-Settings {
     # The i-have-adhd hook tests only that this file exists. Codex reads the same path.
     $empty = Join-Path ([IO.Path]::GetTempPath()) "ai-lite-empty-$PID"
-    Set-Content -NoNewline $empty ''
+    [IO.File]::WriteAllText($empty, '')
     Invoke-Aiconf file-put (Join-Path $ClaudeDir '.i-have-adhd-always') $empty
     Remove-Item $empty
 
