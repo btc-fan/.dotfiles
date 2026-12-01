@@ -1,0 +1,22 @@
+Real run on a Windows 11 machine (Windows PowerShell 5.1, Python 3.10.11), 2026-12-01, commit f0a192c.
+Command: powershell -NoProfile -ExecutionPolicy Bypass -File <root>\dotfiles-ai\ai\windows\install-lite.ps1 -Root D:\win-start\ai-setup
+
+set user variable CLAUDE_CONFIG_DIR = D:\win-start\ai-setup\claude (was: )
+  block   D:\win-start\ai-setup\claude\CLAUDE.md AI:ai v198 (20970 bytes)
+skip Codex: CODEX_HOME is not set
+ok  mattpocock-skills at v1.3.2
+ok  ponytail at v5.3.3
+ok  i-have-adhd at v0.4.1
+ok  skills in D:\win-start\ai-setup\claude\skills
+Successfully installed plugin: ponytail@ponytail (scope: user)
+Successfully installed plugin: i-have-adhd@i-have-adhd (scope: user)
+  write   D:\win-start\ai-setup\claude\.i-have-adhd-always new file
+  set     D:\win-start\ai-setup\claude\settings.json autoMemoryEnabled = false
+done.
+
+End state, new SSH session:
+CLAUDE_CONFIG_DIR = D:\win-start\ai-setup\claude
+claude plugin list: i-have-adhd@i-have-adhd and ponytail@ponytail, read from D:\win-start\ai-setup\plugins
+skills folder: 30 entries
+CLAUDE.md holds: Standing permission, Output shape, Git workflow, the Mermaid PR rule, Routing table (L0), Windows lite
+Second run: "same ... block AI:ai" (no duplicate block).
