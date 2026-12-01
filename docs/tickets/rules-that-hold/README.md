@@ -1,7 +1,7 @@
 # Tickets: rules that hold
 
 Spec: `docs/specs/rules-that-hold.md`. Research notes: `docs/research/rules-that-hold/` (files A to I).
-Status: DRAFT, 2026-11-20. The owner has not started the work.
+Status: work in progress. `STATUS.md` in this folder tells where the work stopped.
 
 ## What these tickets do
 
