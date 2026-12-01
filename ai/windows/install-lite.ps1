@@ -86,7 +86,12 @@ function Install-Rules {
 }
 
 function Install-Skills([string]$dest) {
-    $sources = @($MattSkills | ForEach-Object { Join-Path $PluginsDir "mattpocock-skills\$_" })
+    # Upstream groups the skills by category: skills\<category>\<name>\SKILL.md.
+    $matt = Join-Path $PluginsDir 'mattpocock-skills'
+    $sources = @($MattSkills | ForEach-Object {
+        $hit = Get-ChildItem -Directory -Path (Join-Path $matt 'skills\*\') -Filter $_ -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($hit) { $hit.FullName } else { Join-Path $matt $_ }
+    })
     $sources += @(Get-ChildItem -Directory (Join-Path $Repo 'ai\skills') | ForEach-Object { $_.FullName })
 
     foreach ($src in $sources) {
