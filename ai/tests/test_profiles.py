@@ -92,6 +92,12 @@ def fake_homebrew(root, env):
         stub(nm, tool, body)
         os.makedirs(brew, exist_ok=True)
         os.symlink(os.path.join(nm, tool), os.path.join(brew, tool))
+    # A fake brew whose prefix holds rtk 1.2.0 in a Cellar: the installer reads rtk via `brew --prefix`, and the
+    # real rtk of this machine moves with each `brew upgrade` (1.2.1 broke the fixture on 2026-12-01).
+    prefix = os.path.join(root, "brew")
+    stub(os.path.join(prefix, "Cellar", "rtk", "1.2.0", "bin"), "rtk", "#!/bin/sh\necho 'rtk 1.2.0'\n")
+    os.symlink(os.path.join(prefix, "Cellar", "rtk", "1.2.0", "bin", "rtk"), os.path.join(brew, "rtk"))
+    stub(brew, "brew", "#!/bin/sh\n[ \"$1\" = --prefix ] && echo '%s'\nexit 0\n" % prefix)
     env["PATH"] = ":".join([brew, "/opt/homebrew/bin", "/usr/local/bin", env["PATH"]])
     return brew
 
